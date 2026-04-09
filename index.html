@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Ruang Ide Tanpa Batas</title>
+
+    <style>
+        body {
+    margin:0;
+    font-family:Arial, sans-serif;
+    display:flex;
+    color:white;
+
+    background: linear-gradient(-45deg, #309bc9, #15323b, #52859b, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+/* Animasi Background */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+        .sidebar {
+            width:200px;
+            height:100vh;
+            background:#1d1212;
+        }
+
+        .sidebar h2 {
+            color:white;
+            text-align:center;
+            padding:15px 0;
+            border-bottom:1px solid #444;
+        }
+
+        .sidebar a {
+            display:block;
+            color:white;
+            padding:15px;
+            text-decoration:none;
+        }
+
+        .sidebar a:hover {
+            background:#444;
+        }
+
+        /* Dropdown */
+        .dropdown-content {
+            display:none;
+            background:#2c2c2c;
+        }
+
+        .dropdown-content a {
+            padding-left:30px;
+            font-size:14px;
+        }
+
+        .content {
+            flex:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .box {
+            text-align:center;
+            max-width:600px;
+
+            /* efek kaca */
+            background:rgba(255,255,255,0.1);
+            padding:30px;
+            border-radius:15px;
+            backdrop-filter:blur(10px);
+        }
+
+        .section {
+            display:none;
+        }
+
+        .active {
+            display:block;
+        }
+    </style>
+
+    <script>
+        function tampilkan(menu) {
+            let sections = document.querySelectorAll(".section");
+            sections.forEach(s => s.classList.remove("active"));
+            document.getElementById(menu).classList.add("active");
+        }
+
+        function dropdownMenu() {
+            let drop = document.getElementById("dropdownProfil");
+            drop.style.display = drop.style.display === "block" ? "none" : "block";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>MENU</h2>
+
+    <a onclick="tampilkan('home')">Home</a>
+
+    <a onclick="dropdownMenu()">Profil ▼</a>
+    <div class="dropdown-content" id="dropdownProfil">
+        <a onclick="tampilkan('profil')">Tentang</a>
+        <a onclick="tampilkan('visi')">Visi Misi</a>
+    </div>
+
+    <a onclick="tampilkan('kontak')">Kontak</a>
+</div>
+
+<div class="content">
+    <div class="box">
+
+        <div id="home" class="section active">
+            <h1>Ruang Ide Tanpa Batas</h1>
+            <p>
+                🚀 Berani berinovasi adalah langkah awal menuju perubahan besar.<br>
+                💡 Ide sederhana bisa menjadi luar biasa.<br>
+                🌍 Inovasi membuka masa depan yang lebih baik.<br>
+                🔥 Berbeda adalah kekuatan.<br>
+                ⚡ Terus berkembang tanpa batas.
+            </p>
+        </div>
+
+        <div id="profil" class="section">
+    <h1>Profil</h1>
+    <p>
+        <b>Ruang Ide Tanpa Batas</b> adalah tempat nongkrongnya ide-ide keren 🤯💡<br><br>
+
+        Di sini, kamu bebas mikir, berkreasi, dan ngembangin ide tanpa batas. 
+        Kita percaya semua orang punya potensi buat bikin sesuatu yang luar biasa.<br><br>
+
+        Jadi, jangan ragu buat mulai dari hal kecil—karena dari situ bisa lahir sesuatu yang besar 🚀
+    </p>
+</div>
+
+        <div id="visi" class="section">
+            <h1>Visi & Misi</h1>
+            <p>
+                Visi: Menjadi wadah kreativitas tanpa batas.<br>
+                Misi: Mengembangkan ide dan inovasi digital.
+            </p>
+        </div>
+
+        <div id="kontak" class="section">
+            <h1>Kontak</h1>
+            <p>
+                📧 Email: contoh@email.com<br>
+                📱 WhatsApp: 08xxxxxxxxxx<br>
+                📍 Yogyakarta, Indonesia
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
